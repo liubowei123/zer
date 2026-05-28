@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>泽泽 · 独立游戏开发者 | 佛系造梦者</title>
+    <!-- Google Font & Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0b0e17, #030507);
+            color: #eef4ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f121c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff7e5e;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(2px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD166, #FF6B6B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #cdd9ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #FF8C5A;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 70px 0 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #FF8C5A, #ff5e7c);
+            border-radius: 4px;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 40px 0 20px;
+        }
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+        .hero-badge {
+            background: rgba(255, 140, 90, 0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #FFB085;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,140,90,0.4);
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #FFFFFF, #FFB085, #FF6B6B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #b9c7ff;
+            margin-bottom: 20px;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #b0c4ff;
+            max-width: 550px;
+            margin-bottom: 32px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn-primary, .btn-outline {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #FF8C5A, #FF5E7C);
+            color: #0b0e17;
+            border: none;
+            box-shadow: 0 8px 20px rgba(255, 94, 124, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(255, 94, 124, 0.5);
+        }
+        .btn-outline {
+            border: 1.5px solid rgba(255, 140, 90, 0.7);
+            color: #FFD1B5;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 140, 90, 0.1);
+            border-color: #FF8C5A;
+            transform: translateY(-2px);
+        }
+        .hero-visual {
+            flex: 0.8;
+            min-width: 220px;
+            text-align: center;
+        }
+        .pixel-avatar {
+            background: rgba(255,255,245,0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 48% 52% 30% 70% / 58% 42% 58% 42%;
+            padding: 20px;
+            border: 1px solid rgba(255,140,90,0.4);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .pixel-avatar:hover {
+            transform: scale(1.02);
+        }
+        .avatar-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #1e243b;
+            border: 3px solid #FF8C5A;
+            box-shadow: 0 0 20px rgba(255,140,90,0.4);
+        }
+        .avatar-text {
+            margin-top: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #FFCFA5;
+        }
+
+        /* 技能标签 */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 24px;
+        }
+        .skill-tag {
+            background: rgba(255,255,245,0.08);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+            border: 1px solid rgba(255,140,90,0.2);
+        }
+        .skill-tag:hover {
+            background: rgba(255,140,90,0.2);
+            transform: scale(1.02);
+            border-color: #FF8C5A;
+        }
+
+        /* 作品网格 */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .game-card {
+            background: rgba(20, 24, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 140, 90, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 140, 90, 0.7);
+            box-shadow: 0 25px 40px -12px rgba(255, 94, 124, 0.3);
+        }
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+            background: #0f111c;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .game-card:hover .card-img img {
+            transform: scale(1.05);
+        }
+        .card-content {
+            padding: 24px 20px 28px;
+        }
+        .card-content h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .game-tags {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0 16px;
+            flex-wrap: wrap;
+        }
+        .game-tags span {
+            background: rgba(255,140,90,0.15);
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #FFC89C;
+        }
+        .card-content p {
+            color: #b9cbff;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .game-link {
+            font-weight: 600;
+            text-decoration: none;
+            color: #FF9F6E;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .game-link i {
+            transition: 0.2s;
+        }
+        .game-link:hover {
+            color: #FFBD8F;
+            gap: 10px;
+        }
+
+        /* 关于区域 - 增加佛系邢台特色 */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text {
+            flex: 2;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #cedcff;
+        }
+        .about-highlight {
+            background: linear-gradient(120deg, rgba(255,140,90,0.2), rgba(255,94,124,0.1));
+            border-left: 4px solid #FF8C5A;
+            padding: 20px 24px;
+            border-radius: 28px;
+            margin-top: 20px;
+        }
+        .about-highlight i {
+            color: #FF9F6E;
+            margin-right: 8px;
+        }
+        .about-stats {
+            flex: 1;
+            background: rgba(15, 19, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,140,90,0.3);
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg,#FFD0A4,#FF7A5C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* 联系区域 */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: center;
+        }
+        .contact-left {
+            flex: 1;
+        }
+        .contact-left h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        .contact-social {
+            display: flex;
+            gap: 28px;
+            margin: 32px 0 24px;
+            flex-wrap: wrap;
+        }
+        .social-icon {
+            background: rgba(255,255,240,0.05);
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            color: #FFC89C;
+            transition: 0.2s;
+            text-decoration: none;
+            border: 1px solid rgba(255,140,90,0.4);
+        }
+        .social-icon:hover {
+            background: #FF8C5A;
+            color: #0b0e17;
+            transform: translateY(-5px);
+        }
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,140,90,0.12);
+            padding: 12px 24px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #FFD6BB;
+            font-weight: 500;
+            border: 1px solid rgba(255,140,90,0.5);
+            transition: 0.2s;
+        }
+        .contact-email i {
+            font-size: 1.2rem;
+        }
+        .contact-email:hover {
+            background: rgba(255,140,90,0.25);
+        }
+        .contact-right {
+            flex: 0.8;
+            background: rgba(10, 13, 22, 0.6);
+            border-radius: 32px;
+            padding: 32px;
+            text-align: center;
+            border: 1px dashed #FF9F6E;
+        }
+        .contact-right i {
+            font-size: 3rem;
+            color: #FF8C5A;
+            margin-bottom: 16px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0 40px;
+            color: #89a0d4;
+            font-size: 0.85rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 800px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 70px;
+            }
+            .section-title {
+                display: block;
+                text-align: center;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .contact-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-social {
+                justify-content: center;
+            }
+            .avatar-img {
+                width: 130px;
+                height: 130px;
+            }
+        }
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            .btn-primary, .btn-outline {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">✦ 泽泽·佛系工坊</div>
+        <div class="nav-links">
+            <a href="#home">主页</a>
+            <a href="#games">游戏作品</a>
+            <a href="#about">关于我</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 / 增加邢台&佛系标签 -->
+    <section id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-map-marker-alt"></i> 河北邢台 · 🍃 佛系独立游戏人
+                </div>
+                <h1>
+                    泽泽 <span class="hero-gradient">Zeze</span>
+                </h1>
+                <h2>✨ 随缘开发，用心造梦</h2>
+                <p class="hero-desc">
+                    来自河北邢台，一个节奏舒缓的北方小城。性格佛系，不爱内卷，但对待游戏细节绝不敷衍。  
+                    相信好的作品像茶，需要慢品。目前在独自开发像素风RPG与治愈系模拟游戏。
+                </p>
+                <div class="btn-group">
+                    <a href="#games" class="btn-primary"><i class="fas fa-arrow-down"></i> 探索游戏</a>
+                    <a href="#contact" class="btn-outline"><i class="far fa-comment-dots"></i> 随缘聊聊</a>
+                </div>
+                <!-- 技能标签增加佛系特色 -->
+                <div class="skills">
+                    <span class="skill-tag"><i class="fas fa-code"></i> Unity/Godot</span>
+                    <span class="skill-tag"><i class="fas fa-paintbrush"></i> 像素美术</span>
+                    <span class="skill-tag"><i class="fas fa-leaf"></i> 佛系开发</span>
+                    <span class="skill-tag"><i class="fas fa-chess-board"></i> 叙事设计</span>
+                    <span class="skill-tag"><i class="fas fa-mug-hot"></i> 慢节奏</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="pixel-avatar">
+                    <!-- 像素风格头像图片 (DiceBear 免费可商用, 可自定义) -->
+                    <img class="avatar-img" src="./touxiang.jpg" alt="泽泽像素头像">
+                    <div class="avatar-text">
+                        <i class="fas fa-dharmachakra"></i> 佛系造梦者 <i class="fas fa-dharmachakra"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏作品集 section - 全部添加真实占位图片 -->
+    <section id="games">
+        <h2 class="section-title">🎮 亲手铸造的游戏世界</h2>
+        <div class="games-grid">
+            <!-- 游戏卡片 1 添加图片 -->
+            <div class="game-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/600x400/1e1b2a/FF9F6E?text=Shadow+Dungeon&font=montserrat" alt="暗影地牢游戏截图占位">
+                </div>
+                <div class="card-content">
+                    <h3>暗影地牢 · 序章</h3>
+                    <div class="game-tags">
+                        <span>Roguelite</span>
+                        <span>像素动作</span>
+                        <span>2025即将发布</span>
+                    </div>
+                    <p>探索随机生成的地牢，收集古老遗物，与暗影生物搏斗。独特的技能组合和永久死亡机制，每一次冒险都是全新传说。</p>
+                    <a href="#" class="game-link demo-link" data-game="暗影地牢 · 序章">查看详情 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- 游戏卡片 2 添加图片 -->
+            <div class="game-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/600x400/122436/FFB07C?text=Star+Traveller&font=montserrat" alt="星际旅人游戏概念图">
+                </div>
+                <div class="card-content">
+                    <h3>星际旅人: 回声</h3>
+                    <div class="game-tags">
+                        <span>叙事冒险</span>
+                        <span>手绘风</span>
+                        <span>Steam可试玩</span>
+                    </div>
+                    <p>驾驶飞船穿越破碎银河，邂逅神秘种族，揭开失落文明的秘密。沉浸式剧情，每个选择改变星系的命运。</p>
+                    <a href="#" class="game-link demo-link" data-game="星际旅人: 回声">抢先体验 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- 游戏卡片 3 添加图片 -->
+            <div class="game-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/600x400/2a3b2c/FFC285?text=Luna%27s+Farm&font=montserrat" alt="田园模拟游戏截图">
+                </div>
+                <div class="card-content">
+                    <h3>露娜的田园时光</h3>
+                    <div class="game-tags">
+                        <span>模拟经营</span>
+                        <span>治愈系</span>
+                        <span>全平台</span>
+                    </div>
+                    <p>在梦幻小岛经营自己的农场，种植魔法作物，结交可爱动物村民。轻松悠闲，用爱打造温暖家园。</p>
+                    <a href="#" class="game-link demo-link" data-game="露娜的田园时光">了解更多 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 36px; text-align: center;">
+            <a href="#" class="btn-outline" id="moreWorkBtn"><i class="fab fa-itch-io"></i> 更多开发项目 Itch.io</a>
+        </div>
+    </section>
+
+    <!-- 关于我 section - 重点增加邢台和佛系信息 -->
+    <section id="about">
+        <h2 class="section-title">🍵 关于泽泽 · 佛系但认真</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><i class="fas fa-location-dot" style="color:#FF8C5A;"></i> <strong>河北邢台</strong> —— 华北平原的一座安逸小城，这里节奏缓慢，人们知足常乐。我从小喜欢在古城墙下发呆，养成了<strong class="glow-text">佛系、随缘但不随波逐流</strong>的性格。</p>
+                <p>📍从12岁第一次敲下“Hello World”开始，游戏就成为了我表达内心世界的方式。做过mod，画过粗糙的像素块，直到2019年正式踏上独立游戏开发之路。
+我坚信独立游戏是第九艺术最亲密的形态，每一个 bug 都是通往更佳体验的阶梯。</p>
+<p>🕹️目前正在负责两款新作的核心玩法与世界观构建，同时不定期分享开发日志。</p>
+                <p>🎐 佛系宣言：不赶热潮，不盲目追风。用心把故事讲好，把玩法做扎实。如果您喜欢慢节奏、治愈向或者充满巧思的独立游戏，我们一定聊得来。</p>
+                <div class="about-highlight">
+                    <i class="fas fa-quote-left"></i> “做游戏就像种树，浇水施肥，静待花开。来自邢台的我，愿用佛系的心态，创造出能打动人心的枝叶。”<br>
+                    <strong>—— 泽泽 · 正在开发治愈新作《云间小栈》</strong>
+                </div>
+            </div>
+            <div class="about-stats">
+                <div class="stat-number">7+</div>
+                <div class="stat-label">独立开发岁月</div>
+                <div class="stat-number" style="margin-top: 24px;">🍃 100%</div>
+                <div class="stat-label">佛系热爱驱动</div>
+                <div class="stat-number" style="margin-top: 24px;">♨️ 邢台·慢生活</div>
+                <div class="stat-label">灵感源泉</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系与社群 -->
+    <section id="contact">
+        <h2 class="section-title">📮 随缘联络 · 慢一点也没关系</h2>
+        <div class="contact-flex">
+            <div class="contact-left">
+                <h3>一起 <span style="color:#FF9F6E;">聊聊游戏与生活</span></h3>
+                <p>无论是合作还是单纯分享佛系日常，都欢迎～ 我通常在午后回复消息，不着急，慢慢来。<br>
+                你也可以在以下平台找到我的开发碎片。</p>
+               <div class="contact-social">
+    <a href="https://gitee.com/liuzeze123/" target="_blank" rel="noopener noreferrer" class="social-icon" id="socialGh"><i class="fab fa-github"></i></a>
+    <a href="#" class="social-icon" id="socialQq"><i class="fab fa-qq"></i></a>
+    <a href="#" class="social-icon" id="socialWechat"><i class="fab fa-weixin"></i></a>
+    <a href="#" class="social-icon" id="socialDouyin"><i class="fab fa-tiktok"></i></a>
+</div>
+                <a href="mailto:zezeGame@edu.com" class="contact-email" id="emailCopyBtn">
+                    <i class="fas fa-envelope"></i> zezeGame@edu.com
+                    <i class="fas fa-copy" style="font-size: 0.9rem; margin-left: 6px;"></i>
+                </a>
+                <p style="margin-top: 20px; font-size: 0.8rem;">📌 目前常驻邢台，佛系回信，但每一封都会认真看。</p>
+            </div>
+            <div class="contact-right">
+                <i class="fas fa-seedling" style="color:#FF8C5A;"></i>
+                <p style="font-weight: 600; margin: 8px 0;">🍂 正在制作的游戏</p>
+                <p>《云间小栈》—— 佛系经营 + 乡野叙事<br>预计2026年发布，记录邢台周边的温暖人情。</p>
+                <div style="margin-top: 18px;">
+                    <i class="fas fa-heart" style="color: #ff8c5a;"></i> 感谢你的驻足
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 泽泽 · 河北邢台 | 佛系独立游戏开发者 | 慢慢来，比较快</p>
+        <p style="margin-top: 10px; font-size: 0.7rem;"><i class="fas fa-mug-saucer"></i> 一杯茶，一行代码，一个世界</p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // 所有demo链接的游戏展示提醒
+        const demoLinks = document.querySelectorAll('.demo-link');
+        demoLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const gameName = this.getAttribute('data-game') || '该游戏';
+                alert(`🍵 佛系提示：「${gameName}」正在慢节奏打磨中，请保持期待～ 感谢你的耐心。`);
+            });
+        });
+
+        // 更多开发项目按钮
+        const moreBtn = document.getElementById('moreWorkBtn');
+        if(moreBtn) {
+            moreBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('🎐 作品集随缘整理中，很快就会在zeze.io展出完整内容。不急不躁，好戏慢炖～');
+            });
+        }
+
+        // 社交图标点击友善提醒
+    const socials = [
+    { id: 'socialQq', name: 'QQ' },
+    { id: 'socialWechat', name: '微信' },
+    { id: 'socialDouyin', name: '抖音' }
+];
+        socials.forEach(soc => {
+            const el = document.getElementById(soc.id);
+            if(el) {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert(`🍃 泽泽的${soc.name}空间正在悠然搭建，先通过邮件“慢联”吧～`);
+                });
+            }
+        });
+
+        // 邮箱复制功能 (展示邢台风)
+        const emailBtn = document.getElementById('emailCopyBtn');
+        if(emailBtn) {
+            emailBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = 'zezeGame@edu.com';
+                navigator.clipboard.writeText(email).then(() => {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-envelope"></i> 邮箱已复制！✨ 随缘回复';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                }).catch(() => {
+                    alert('手动复制邮箱: zezeGame@edu.com  (佛系等待你的来信)');
+                });
+            });
+        }
+
+        // 平滑导航增强
+        document.querySelectorAll('.nav-links a, .btn-primary[href="#games"], .btn-outline[href="#contact"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#')) {
+                    const targetId = hash.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    })();
+</script>
+</body>
+</html>
